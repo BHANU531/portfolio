@@ -4,15 +4,11 @@
 
 A static, One Piece–inspired engineering portfolio. Open [index.html](index.html) in a browser to preview the site. The site uses relative URLs, local WOFF2 fonts, and responsive WebP illustrations. It runs without a build step or an application server.
 
-## Publish on GitHub Pages
+## GitHub Pages
 
-1. Keep `index.html`, `.nojekyll`, `style.css`, `story.css`, `site.js`, `assets/`, `projects/`, and `blog/` at the root of your repository. If you are using the ZIP, extract it first.
-2. Check the contact links on the homepage and in the downloadable résumé. Both use GitHub and LinkedIn.
-3. Push the site to the `main` branch of the repository you want to use.
-4. In the repository, open **Settings → Pages**. Under **Build and deployment**, select **Deploy from a branch**, choose **main** and **/(root)**, then save.
-5. Open the published URL shown in Pages and test a project, a blog post, and the résumé download.
+Each push to `main` runs [Publish portfolio](.github/workflows/pages.yml). The workflow publishes `index.html`, `style.css`, `story.css`, `site.js`, and the `assets/`, `projects/`, and `blog/` directories. Check the [deployment history](https://github.com/BHANU531/portfolio/actions/workflows/pages.yml) to see which revision is live.
 
-The same files work at the account root and under a project path. See [GitHub’s instructions for choosing a publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+For a new repository, select **GitHub Actions** under **Settings → Pages → Build and deployment** and run **Publish portfolio** on `main`. The static files also work under a project path. Both the site and downloadable résumé use GitHub and LinkedIn for contact.
 
 ## Update the content
 
