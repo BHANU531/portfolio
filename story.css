@@ -1,0 +1,63 @@
+/* Standalone articles and project case studies */
+.story,.page-end { margin-inline: auto; width: min(88%,740px) }
+.story { padding-block: clamp(42px,6vw,90px) 58px; font-size: clamp(17px,1.32vw,19px); font-weight: 450; line-height: 1.72; overflow-wrap: break-word }
+.story header { margin: 0 0 36px }
+.story h1 {
+  font: 790 clamp(37px,4.2vw,62px)/1.09 var(--serif); letter-spacing: -.044em;
+  text-transform: none; white-space: normal; text-wrap: balance; margin: 14px 0 22px;
+  transform: none; position: static; width: auto; mask-image: none; -webkit-text-stroke: 0;
+}
+.story .lede { font-weight: 500; line-height: 1.58; font-size: clamp(19px,1.55vw,24px); letter-spacing: -.02em }
+.byline { font-size: .85em; margin-top: 22px; padding-block: 14px; font-weight: 650; color: #65442b; border-block: 1px solid var(--rule) }
+.byline span { color: var(--red); margin-inline: 7px }
+.story-cover { margin-top: 32px; border: 2px solid var(--ink); border-radius: 9px; width: 100%; box-shadow: 4px 4px var(--ink) }
+.story .tools { margin-block: -15px 26px }
+.story .tools li { font-size: 15px }
+.story h2 { font: 740 clamp(25px,2.3vw,34px)/1.18 var(--serif); letter-spacing: -.03em; margin: 1.3em 0 .5em; text-wrap: pretty }
+.story p+p { margin-top: 1em }
+.story pre { font-size: .86em; padding: 24px 28px; border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--ink); color: var(--ivory); margin-block: 24px }
+.story code { font-family: ui-monospace,Menlo,monospace }
+.story .design { padding: clamp(22px,3vw,38px); background: #f5e5c5b0; border: 1px solid #af8053; border-radius: 8px; margin-top: 32px }
+.design h2 { margin-top: 12px }
+.flow { display: flex; align-items: stretch; justify-content: space-between; gap: 30px; margin: 24px auto; font-size: .87em; line-height: 1.34; font-weight: 750 }
+.flow li { position: relative; flex: 1; border-radius: 5px; border: 1.5px solid var(--ink); background: #fff8e5; padding: 14px 10px; text-align: center; align-content: center }
+.flow li+li::before { content:'→'; position: absolute; left:-32px; width: 32px; font-size: 20px; top: 50%; transform: translateY(-50%); color: var(--red) }
+.answer { background: #edd29d55; padding: 18px 24px; border-radius: 6px }
+.answer summary { cursor: pointer; font-weight: 720 }
+.answer p { padding-top: 14px }
+.related { border-top: 1px solid var(--rule); padding-top: 23px; font-size: .95em }
+.score { display: flex; flex-wrap: wrap; gap: 24px 65px; padding: 25px 0; font-size: .88em }
+.score strong { font: 750 2.2em var(--serif); color: var(--red); display: block; margin-bottom: 6px }
+.schedule-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-top: 22px; gap: 10px; font-size: .91em }
+.schedule-controls [role="group"] { display: flex; gap: 8px }
+.schedule-controls button { background: var(--ivory); font-weight: 750; border: 1.5px solid var(--ink); width: 44px; height: 44px; border-radius: 6px }
+.schedule-controls button:hover { box-shadow: 2px 2px var(--ink) }
+.schedule-controls [aria-pressed="true"] { background: var(--ink); color: var(--ivory) }
+.lanes { margin: 22px 0; display: grid; gap: 12px; font-size: .85em; font-weight: 700 }
+.lanes > div { display: grid; align-items: center; grid-template-columns: 6em 1fr; gap: 10px }
+.track { display: grid; grid-template-columns: repeat(9, 1fr); gap: 3px; background: #d4b47c4d; border-radius: 4px }
+.track i { background: #116869; border-radius: 3px; height: 28px }
+.lanes > div:nth-child(2) i { background: var(--red) }
+.lanes > div:nth-child(3) i { background: var(--ink) }
+.schedule-result { display: grid; border-top: 1px solid var(--rule); padding-top: 16px; gap: 4px; font-size: .94em }
+.schedule-result strong { color: var(--red); font: 770 1.45em/1.3 var(--serif) }
+.schedule-note { font-size: .82em; margin-top: 14px; line-height: 1.5 }
+@media (max-width: 460px) {
+  .lanes > div { grid-template-columns: 1fr; gap: 3px }
+  .track i { height: 21px }
+}
+.page-end { border-top: 2px solid var(--ink); display: flex; justify-content: space-between; align-items: center; padding-block: 30px 52px; gap: 30px; font-weight: 730 }
+.page-end a:first-child { flex-shrink: 0 }
+.page-end a:last-child { text-align: right; color: var(--red) }
+.page-end a:hover { text-decoration: underline }
+@media (max-width:600px) {
+  .story header { margin-bottom: 28px }
+  .story pre { padding: 18px 15px; font-size: 14px }
+  .byline span { display: block; font-size: 0 }
+  .byline { font-size: 14px }
+  .flow { flex-direction: column; gap: 27px }
+  .flow li { padding-block: 12px }
+  .flow li+li::before { content: '↓'; left: calc(50% - 16px); top: -15px }
+  .page-end,.mast-inner .text-link { font-size: 15px }
+  .page-end { gap: 16px; padding-top: 24px }
+}

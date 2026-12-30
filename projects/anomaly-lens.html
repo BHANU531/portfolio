@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbefd5">
+  <title>Anomaly Lens AI · Bhanu Kumar Kotha</title>
+  <meta name="description" content="Python agents in Azure AI Foundry combine equipment charts, sensor readings, and historical faults to detect anomalies and rank alarms.">
+  <link rel="icon" type="image/svg+xml" href="../assets/flag.svg">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../story.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap mast-inner">
+      <a class="brand" href="../index.html"><img src="../assets/flag.svg" width="54" height="53" alt="">Bhanu Kotha</a>
+      <a class="text-link" href="../index.html#projects">← All projects</a>
+    </div>
+  </header>
+  <main>
+    <article class="story">
+      <header>
+        <p class="kicker">University of Akron</p>
+        <h1>Anomaly Lens AI</h1>
+        <p class="lede">An equipment chart can show a sudden spike without telling an engineer whether the machine needs attention. Our research brought the chart, the measurements, and earlier faults together.</p>
+        <img class="story-cover" src="../assets/radar.webp" alt="" width="800" height="398">
+      </header>
+      <ul class="tools"><li>Python</li><li>Azure AI Foundry</li><li>Vision-language models</li><li>RAG</li><li>MCP</li></ul>
+      <h2>The research question</h2>
+      <p>At the University of Akron, I worked with Prof. Xiao’s computer science and engineering group and the Mechanical Engineering Department. We wanted to help engineers decide which equipment alarms to investigate first.</p>
+      <p>Consider a temperature spike. A number alone may look alarming, but a similar curve during an earlier startup might change how an engineer interprets it. The challenge is to keep both kinds of evidence in view.</p>
+      <h2>How the agents work together</h2>
+      <ol class="flow"><li>Read charts and sensors</li><li>Compare past faults</li><li>Rank alarm severity</li></ol>
+      <p>I built Python agents in Azure AI Foundry to analyze equipment performance graphs with vision-language models. I combined their interpretation of each graph with statistical deviations in the sensor data to identify anomalies and rank alarms by severity.</p>
+      <p>I used retrieval-augmented generation (RAG) and Model Context Protocol (MCP) to compare new alarms with historical faults. For a temperature spike, the agents could bring earlier incidents into the analysis alongside the current sensor readings.</p>
+      <h2>Keeping triage reproducible</h2>
+      <p>I automated evaluations that ran the same cases repeatedly and checked whether the agents produced consistent diagnoses. Those comparisons helped me assess prompt changes and the rules used to validate the output.</p>
+      <p>One useful test is to hold the chart constant and change the retrieved history. If the severity changes, the reviewer should be able to identify which piece of evidence led to that decision.</p>
+      <p class="related">Related reading · <a href="../blog/evaluations.html">Evaluation, Safety, and Systems</a></p>
+    </article>
+    <nav class="page-end" aria-label="More projects">
+      <a href="../index.html#projects">← All projects</a>
+      <a href="telemetry.html" rel="next">Test Observability Platform →</a>
+    </nav>
+  </main>
+</body>
+</html>

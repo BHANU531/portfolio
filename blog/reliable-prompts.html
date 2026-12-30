@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbefd5">
+  <title>Prompt LLMs Reliably · Bhanu Kumar Kotha</title>
+  <meta name="description" content="A status update says the team rolled back a release. Can a model conclude that the release caused the outage? This is the kind of near miss I want a prompt to handle.">
+  <link rel="icon" type="image/svg+xml" href="../assets/flag.svg">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../story.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap mast-inner">
+      <a class="brand" href="../index.html"><img src="../assets/flag.svg" width="54" height="53" alt="">Bhanu Kotha</a>
+      <a class="text-link" href="../index.html#blog">← All posts</a>
+    </div>
+  </header>
+  <main>
+    <article class="story">
+      <header>
+        <p class="kicker">Week 1 · Session 1</p>
+        <h1>Prompt LLMs Reliably</h1>
+        <p class="lede">A status update says the team rolled back a release. Can a model conclude that the release caused the outage? This is the kind of near miss I want a prompt to handle.</p>
+        <p class="byline">Bhanu Kumar Kotha <span>·</span> 5 prototypes and demos in this session</p>
+      </header>
+      <h2>Give uncertainty a place to go</h2>
+      <p>Imagine the incident record says, “The service recovered at 10:15 after the team rolled back version 4.” A prompt that demands a true or false verdict on the cause leaves out an important possibility. The timeline is clear, but the cause is still open.</p>
+      <p>I treat a language model as one step in an application. I decide what evidence it may use, which answers are allowed, and what the application will do with each one. For a fact checker, that could look like this.</p>
+      <pre><code>Check the claim against the supplied records only.
+      Choose supported, contradicted, or insufficient.
+      List record IDs that justify the verdict.
+      If evidence is missing, say what would settle it.</code></pre>
+      <h2>Pick examples that disagree by one detail</h2>
+      <p>For few-shot prompting, I’d pair “recovery followed the rollback” with “the release caused the outage.” The first is supported by the record. The second needs more evidence. That small contrast teaches the boundary better than several easy examples.</p>
+      <p>Chain-of-thought prompting is one way researchers have explored multistep problems. For a product interface, I’d ask for a short evidence summary that a reader can check. <a href="https://arxiv.org/abs/2201.11903">Wei and colleagues describe the prompting technique.</a></p>
+      <h2>Catch failures outside the prompt</h2>
+      <p>A well-formed response can still cite a record that doesn’t exist. Validate the schema, verify every ID against the retrieved records, and log the prompt version with the result. Keep the near misses as regression tests when changing a prompt or model.</p>
+      <p>For the session’s System One examples, Jev and Clairic, I’d run the same claim set and compare unsupported verdicts, abstentions, and latency.</p>
+      <section class="design" id="fact-checker">
+        <p class="kicker">System design exercise</p>
+        <h2>A fact-checking agent</h2>
+        <ol class="flow"><li>Extract claims</li><li>Retrieve evidence</li><li>Verify verdicts</li></ol>
+        <p>Split a report into individual claims. Retrieve source passages for each one and require the verifier to link its verdict to those passages. Route conflicting records to a reviewer. Track how often the system confidently approves a claim with insufficient evidence.</p>
+      </section>
+    </article>
+    <nav class="page-end" aria-label="More posts">
+      <a href="../index.html#blog">← All posts</a>
+      <a href="tool-use-rag.html" rel="next">Tool Use and RAG →</a>
+    </nav>
+  </main>
+</body>
+</html>
